@@ -1,0 +1,492 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#9A7B3A;--gold-lt:#F5EDD8;--gold-mid:#C4A052;--gold-dk:#5C4518;
+  --rose:#B07878;--rose-lt:#F7EDEB;--rose-mid:#C9908A;--rose-dk:#6B3A38;
+  --slate:#4A5F78;--slate-lt:#EEF2F7;--slate-mid:#7A95B0;--slate-dk:#2B3D52;
+  --pearl:#F9F7F3;--pearl-2:#F2EDE4;--pearl-3:#E8E0D0;
+  --ink:#2C2820;--ink-2:#5A5248;--ink-3:#8A8076;
+  --white:var(--color-background-primary);--border:var(--color-border-tertiary);
+  --r:var(--border-radius-lg);--rm:var(--border-radius-md)
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.screen{display:none}.screen.active{display:block}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:0.5px solid var(--pearl-3);background:var(--pearl)}
+.wordmark{display:flex;align-items:baseline;gap:6px}
+.wordmark-main{font-size:15px;font-weight:500;color:var(--ink);letter-spacing:0.03em}
+.wordmark-accent{font-size:15px;font-weight:400;color:var(--gold);letter-spacing:0.03em}
+.wordmark-tag{font-size:11px;color:var(--ink-3);letter-spacing:0.08em;text-transform:uppercase}
+
+.hero-band{background:var(--slate-dk);padding:3rem 24px 2.5rem;position:relative;overflow:hidden}
+.hero-ornament{position:absolute;right:-30px;top:-30px;width:200px;height:200px;border-radius:50%;border:0.5px solid rgba(196,160,82,0.15)}
+.hero-ornament2{position:absolute;right:20px;top:20px;width:120px;height:120px;border-radius:50%;border:0.5px solid rgba(196,160,82,0.1)}
+.hero-eyebrow{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:12px;font-weight:500}
+.hero-h1{font-size:22px;font-weight:500;color:#F9F7F3;line-height:1.45;max-width:520px;margin-bottom:14px}
+.hero-sub{font-size:13px;color:rgba(249,247,243,0.7);line-height:1.75;max-width:480px;margin-bottom:24px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.hbadge{font-size:11px;padding:4px 10px;border-radius:20px;border:0.5px solid rgba(196,160,82,0.35);color:rgba(245,237,216,0.85);letter-spacing:0.04em}
+.btn-gold{background:var(--gold-mid);color:var(--gold-dk);border:none;padding:11px 26px;border-radius:var(--rm);font-size:13px;font-weight:500;cursor:pointer;letter-spacing:0.03em;transition:opacity 0.2s}
+.btn-gold:hover{opacity:0.88}
+.btn-ghost{background:transparent;color:var(--slate-lt);border:0.5px solid rgba(249,247,243,0.25);padding:11px 22px;border-radius:var(--rm);font-size:13px;cursor:pointer;transition:background 0.2s;margin-left:8px}
+.btn-ghost:hover{background:rgba(249,247,243,0.08)}
+
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--pearl-3)}
+.trust-cell{background:var(--pearl);padding:20px 16px;text-align:center}
+.trust-icon{width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:var(--gold-lt);display:flex;align-items:center;justify-content:center}
+.trust-icon svg{width:16px;height:16px}
+.trust-label{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.trust-desc{font-size:11px;color:var(--ink-3);line-height:1.5}
+
+.section{padding:28px 20px}
+.section-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px}
+.section-title{font-size:18px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.section-body{font-size:13px;color:var(--ink-2);line-height:1.75;margin-bottom:20px}
+
+.pillar-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px}
+.pillar{background:var(--white);border:0.5px solid var(--pearl-3);border-radius:var(--r);padding:16px 14px;border-top:2px solid var(--gold-mid)}
+.pillar-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.pillar-desc{font-size:11px;color:var(--ink-3);line-height:1.5}
+
+.divider{height:1px;background:var(--pearl-3);margin:0 20px}
+
+.wrap{max-width:720px;margin:0 auto}
+
+.step-nav{display:flex;align-items:center;padding:16px 20px;background:var(--pearl);border-bottom:0.5px solid var(--pearl-3);gap:0}
+.snav-step{display:flex;align-items:center;gap:6px;flex:1}
+.snav-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;border:0.5px solid var(--pearl-3);color:var(--ink-3);background:var(--white)}
+.snav-dot.done{background:var(--slate-dk);color:#F9F7F3;border-color:var(--slate-dk)}
+.snav-dot.active{background:var(--gold-mid);color:var(--gold-dk);border-color:var(--gold-mid)}
+.snav-name{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.snav-name.active{color:var(--gold);font-weight:500}
+.snav-line{flex:1;height:0.5px;background:var(--pearl-3);margin:0 4px;max-width:40px}
+
+.form-card{background:var(--white);border:0.5px solid var(--pearl-3);border-radius:var(--r);padding:20px;margin:16px 20px}
+.form-head{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.form-sub{font-size:12px;color:var(--ink-3);line-height:1.6;margin-bottom:18px;padding-bottom:14px;border-bottom:0.5px solid var(--pearl-3)}
+
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.trust-strip{grid-template-columns:1fr}.pillar-row{grid-template-columns:1fr 1fr}.frow-3{grid-template-columns:1fr}}
+.frow-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:500;letter-spacing:0.02em}
+.field input,.field select,.field textarea{width:100%;font-size:13px;padding:8px 11px;border:0.5px solid var(--pearl-3);border-radius:var(--rm);background:var(--pearl);color:var(--ink)}
+.field textarea{resize:vertical;min-height:72px}
+
+.radio-g{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.ropt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:0.5px solid var(--pearl-3);border-radius:var(--rm);cursor:pointer;font-size:12px;color:var(--ink);background:var(--pearl);transition:border-color 0.15s}
+.ropt:hover{border-color:var(--gold-mid);background:var(--gold-lt)}
+.ropt.sel{border-color:var(--gold-mid);background:var(--gold-lt);color:var(--gold-dk)}
+.ropt input{accent-color:var(--gold);margin-top:1px;flex-shrink:0}
+.ropt-text{flex:1;line-height:1.4}
+.ropt-sub{font-size:11px;color:var(--ink-3);margin-top:2px}
+.ropt.sel .ropt-sub{color:var(--gold-dk);opacity:0.75}
+
+.tag-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-top:4px}
+.topt{padding:8px 10px;border:0.5px solid var(--pearl-3);border-radius:var(--rm);font-size:12px;text-align:center;cursor:pointer;color:var(--ink-2);background:var(--pearl);transition:all 0.15s;line-height:1.3}
+.topt:hover{border-color:var(--rose-mid);color:var(--rose-dk)}
+.topt.sel{background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose-dk);font-weight:500}
+
+.domain-row{margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid var(--pearl-3)}
+.domain-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.domain-label{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.domain-desc{font-size:11px;color:var(--ink-3);margin-bottom:8px}
+.maturity-scale{display:flex;gap:5px}
+.m-btn{flex:1;padding:7px 4px;border:0.5px solid var(--pearl-3);border-radius:var(--rm);font-size:10px;text-align:center;cursor:pointer;color:var(--ink-3);background:var(--pearl);transition:all 0.15s;line-height:1.3}
+.m-btn:hover{border-color:var(--slate-mid)}
+.m-btn.sel{background:var(--slate-lt);border-color:var(--slate-mid);color:var(--slate-dk);font-weight:500}
+
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:0.5px solid var(--pearl-3)}
+.btn-back{background:transparent;color:var(--ink-2);border:0.5px solid var(--pearl-3);padding:9px 18px;border-radius:var(--rm);font-size:13px;cursor:pointer}
+.btn-next{background:var(--slate-dk);color:var(--pearl);border:none;padding:9px 22px;border-radius:var(--rm);font-size:13px;font-weight:500;cursor:pointer;transition:opacity 0.2s}
+.btn-next:hover{opacity:0.85}
+.btn-cta{background:var(--gold-mid);color:var(--gold-dk);border:none;padding:9px 22px;border-radius:var(--rm);font-size:13px;font-weight:500;cursor:pointer;transition:opacity 0.2s}
+.btn-cta:hover{opacity:0.85}
+
+.roadmap-hdr{background:var(--slate-dk);padding:24px 20px;color:#F9F7F3}
+.roadmap-hdr h2{font-size:18px;font-weight:500;color:#F9F7F3;margin-bottom:4px}
+.roadmap-hdr p{font-size:12px;opacity:0.65;margin-bottom:16px}
+.score-pill{display:inline-flex;align-items:center;gap:12px;background:rgba(249,247,243,0.08);border:0.5px solid rgba(196,160,82,0.35);border-radius:var(--rm);padding:10px 16px}
+.score-n{font-size:28px;font-weight:500;color:var(--gold-mid)}
+.score-lbl{font-size:11px;opacity:0.7;line-height:1.5}
+
+.roadmap-body{background:var(--white);border:0.5px solid var(--pearl-3);border-top:none;padding:20px}
+.phase{display:flex;gap:14px;margin-bottom:18px;padding-bottom:18px;border-bottom:0.5px solid var(--pearl-3)}
+.phase:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.phase-pip{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.pip-1{background:var(--rose-lt);color:var(--rose-dk)}
+.pip-2{background:var(--gold-lt);color:var(--gold-dk)}
+.pip-3{background:var(--slate-lt);color:var(--slate-dk)}
+.pip-4{background:#EAF3DE;color:#3B6D11}
+.phase-head{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.phase-body{font-size:12px;color:var(--ink-2);line-height:1.65}
+.ptags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.ptag{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--pearl-2);color:var(--ink-3);border:0.5px solid var(--pearl-3)}
+
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.fwb{background:var(--slate-lt);border:0.5px solid rgba(74,95,120,0.2);border-radius:var(--rm);padding:8px;text-align:center;font-size:11px;color:var(--slate-dk);font-weight:500}
+
+.cta-band{background:var(--gold-lt);border:0.5px solid rgba(154,123,58,0.25);border-radius:var(--rm);padding:16px;margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cta-band p{font-size:12px;color:var(--gold-dk);line-height:1.65;flex:1}
+
+.confirm-wrap{background:var(--white);border:0.5px solid var(--pearl-3);border-radius:var(--r);padding:32px 24px;margin:20px;text-align:center}
+.confirm-mark{width:48px;height:48px;border-radius:50%;background:var(--gold-lt);border:0.5px solid var(--gold-mid);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.confirm-mark svg{width:22px;height:22px}
+.confirm-wrap h3{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.confirm-wrap p{font-size:13px;color:var(--ink-2);line-height:1.7;margin-bottom:12px}
+.confirm-detail{background:var(--pearl);border:0.5px solid var(--pearl-3);border-radius:var(--rm);padding:14px;margin:14px 0;text-align:left}
+.confirm-detail p{font-size:12px;color:var(--ink-2);margin-bottom:0}
+.confirm-detail strong{color:var(--ink);font-weight:500}
+</style>
+
+<h2 class="sr-only">Resilient AI Governance — multi-step assessment tool that generates a personalized AI governance roadmap for enterprise clients</h2>
+
+<div class="topbar">
+  <div class="wordmark">
+    <span class="wordmark-main">Resilient</span><span class="wordmark-accent">AI</span>
+    <span class="wordmark-tag">Governance</span>
+  </div>
+  <div style="font-size:11px;color:var(--ink-3);letter-spacing:0.04em">supermassive.ai</div>
+</div>
+
+<!-- LANDING -->
+<div id="s1" class="screen active">
+  <div class="hero-band">
+    <div class="hero-ornament"></div>
+    <div class="hero-ornament2"></div>
+    <div style="max-width:640px;margin:0 auto;position:relative">
+      <div class="hero-eyebrow">Human-centered AI oversight</div>
+      <h1 class="hero-h1">The definitive guide to securing AI governance within your enterprise</h1>
+      <p class="hero-sub">Complete a 5-minute assessment and receive a tailored AI governance roadmap — built on NIST AI RMF, the EU AI Act, MITRE ATLAS, and a foundation of human oversight.</p>
+      <div class="hero-badges">
+        <span class="hbadge">NIST AI RMF</span>
+        <span class="hbadge">EU AI Act</span>
+        <span class="hbadge">CSF 2.0</span>
+        <span class="hbadge">MITRE ATLAS</span>
+        <span class="hbadge">TRISM</span>
+        <span class="hbadge">ISO 42001</span>
+        <span class="hbadge">Privacy by Design</span>
+      </div>
+      <button class="btn-gold" onclick="go('s2')">Begin your assessment</button>
+      <button class="btn-ghost">Learn more</button>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="trust-cell">
+      <div class="trust-icon">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L10 6h4l-3 2.5 1 4L8 10l-4 2.5 1-4L2 6h4z" stroke="#9A7B3A" stroke-width="1" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="trust-label">Human sovereignty</div>
+      <div class="trust-desc">Humans govern purpose and intention. Machines serve.</div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-icon" style="background:var(--rose-lt)">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="2" stroke="#B07878" stroke-width="1"/><path d="M5.5 8l2 2 3-3" stroke="#B07878" stroke-width="1" stroke-linecap="round"/></svg>
+      </div>
+      <div class="trust-label">Ethics by design</div>
+      <div class="trust-desc">Accountability, fairness, and transparency built in from day one.</div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-icon" style="background:var(--slate-lt)">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#4A5F78" stroke-width="1"/><path d="M8 5v3l2 2" stroke="#4A5F78" stroke-width="1" stroke-linecap="round"/></svg>
+      </div>
+      <div class="trust-label">Resilient oversight</div>
+      <div class="trust-desc">Continuous monitoring, audit trails, and human-in-the-loop controls.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div style="max-width:640px;margin:0 auto">
+      <div class="section-label">How it works</div>
+      <div class="section-title">Your roadmap in four steps</div>
+      <div class="section-body">Answer a short set of questions about your organization's current AI posture. We map your answers to applicable governance frameworks and generate a phased, actionable roadmap — then connect you with a Security Architect for a complimentary consultation.</div>
+      <div class="pillar-row">
+        <div class="pillar">
+          <div style="font-size:11px;color:var(--gold);font-weight:500;margin-bottom:6px">01 — Profile</div>
+          <div class="pillar-name">Your details</div>
+          <div class="pillar-desc">Basic contact and role information to personalize your experience.</div>
+        </div>
+        <div class="pillar" style="border-top-color:var(--rose-mid)">
+          <div style="font-size:11px;color:var(--rose);font-weight:500;margin-bottom:6px">02 — Context</div>
+          <div class="pillar-name">AI landscape</div>
+          <div class="pillar-desc">Industry, deployment stage, and types of AI in use.</div>
+        </div>
+        <div class="pillar" style="border-top-color:var(--slate-mid)">
+          <div style="font-size:11px;color:var(--slate);font-weight:500;margin-bottom:6px">03 — Assessment</div>
+          <div class="pillar-name">Governance posture</div>
+          <div class="pillar-desc">Six-domain maturity evaluation across risk, policy, and oversight.</div>
+        </div>
+        <div class="pillar" style="border-top-color:#639922">
+          <div style="font-size:11px;color:#3B6D11;font-weight:500;margin-bottom:6px">04 — Roadmap</div>
+          <div class="pillar-name">Your action plan</div>
+          <div class="pillar-desc">Phased roadmap with framework alignment and consultation booking.</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:8px">
+        <button class="btn-gold" onclick="go('s2')">Get my governance roadmap</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="s2" class="screen">
+  <div class="step-nav">
+    <div class="snav-step"><div class="snav-dot active">1</div><span class="snav-name active">Profile</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot">2</div><span class="snav-name">Context</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot">3</div><span class="snav-name">Assessment</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot">4</div><span class="snav-name">Roadmap</span></div>
+  </div>
+  <div class="form-card">
+    <div class="form-head">Tell us about yourself</div>
+    <div class="form-sub">Your information is kept confidential and used solely to personalize your governance roadmap. Responses are directed to the Supermassive team.</div>
+    <div class="frow">
+      <div class="field"><label>First name</label><input type="text" placeholder="Jane"></div>
+      <div class="field"><label>Last name</label><input type="text" placeholder="Smith"></div>
+    </div>
+    <div class="field"><label>Work email</label><input type="email" placeholder="jane@organization.com"></div>
+    <div class="frow">
+      <div class="field"><label>Organization</label><input type="text" placeholder="Acme Corp"></div>
+      <div class="field"><label>Phone (optional)</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+    </div>
+    <div class="field"><label>Website (optional)</label><input type="url" placeholder="https://"></div>
+    <div class="field">
+      <label>Your role</label>
+      <select>
+        <option value="">Select your role...</option>
+        <option>CISO / Chief Security Officer</option>
+        <option>CTO / Chief Technology Officer</option>
+        <option>CIO / Chief Information Officer</option>
+        <option>Risk &amp; Compliance Officer</option>
+        <option>IT / Security Architect</option>
+        <option>AI / ML Engineer</option>
+        <option>Data Privacy Officer</option>
+        <option>GRC Practitioner</option>
+        <option>Executive / C-Suite</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="go('s1')">Back</button>
+      <button class="btn-next" onclick="go('s3')">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<div id="s3" class="screen">
+  <div class="step-nav">
+    <div class="snav-step"><div class="snav-dot done">✓</div><span class="snav-name">Profile</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot active">2</div><span class="snav-name active">Context</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot">3</div><span class="snav-name">Assessment</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot">4</div><span class="snav-name">Roadmap</span></div>
+  </div>
+  <div class="form-card">
+    <div class="form-head">Your AI deployment context</div>
+    <div class="form-sub">Help us understand where your organization stands today so we can calibrate your roadmap appropriately.</div>
+    <div class="field">
+      <label>Industry</label>
+      <select>
+        <option value="">Select industry...</option>
+        <option>Financial Services / Banking</option>
+        <option>Healthcare / Life Sciences</option>
+        <option>Government / Public Sector</option>
+        <option>Defense / National Security</option>
+        <option>Technology / SaaS</option>
+        <option>Critical Infrastructure / Energy</option>
+        <option>Retail / E-Commerce</option>
+        <option>Manufacturing</option>
+        <option>Education / Research</option>
+        <option>Legal / Professional Services</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Where is your organization in the AI deployment journey?</label>
+      <div class="radio-g" id="rg-stage">
+        <label class="ropt" onclick="sel(this,'rg-stage')"><input type="radio" name="stage"><div class="ropt-text">Exploring<div class="ropt-sub">Researching and evaluating AI options, no deployment yet</div></div></label>
+        <label class="ropt" onclick="sel(this,'rg-stage')"><input type="radio" name="stage"><div class="ropt-text">Piloting<div class="ropt-sub">Running limited proof-of-concept or sandbox projects</div></div></label>
+        <label class="ropt" onclick="sel(this,'rg-stage')"><input type="radio" name="stage"><div class="ropt-text">Deploying<div class="ropt-sub">Actively rolling out AI systems into production</div></div></label>
+        <label class="ropt" onclick="sel(this,'rg-stage')"><input type="radio" name="stage"><div class="ropt-text">Operating<div class="ropt-sub">AI in live production, expanding programs across the enterprise</div></div></label>
+        <label class="ropt" onclick="sel(this,'rg-stage')"><input type="radio" name="stage"><div class="ropt-text">Maturing<div class="ropt-sub">Governance programs exist and we are seeking to optimize and audit</div></div></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Types of AI in use (select all that apply)</label>
+      <div class="tag-g">
+        <div class="topt" onclick="tog(this)">Large language models</div>
+        <div class="topt" onclick="tog(this)">ML / predictive models</div>
+        <div class="topt" onclick="tog(this)">AI agents / automation</div>
+        <div class="topt" onclick="tog(this)">Computer vision</div>
+        <div class="topt" onclick="tog(this)">Chatbots / IVA</div>
+        <div class="topt" onclick="tog(this)">Decision support</div>
+        <div class="topt" onclick="tog(this)">Generative AI</div>
+        <div class="topt" onclick="tog(this)">Not yet using AI</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="go('s2')">Back</button>
+      <button class="btn-next" onclick="go('s4')">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSESSMENT -->
+<div id="s4" class="screen">
+  <div class="step-nav">
+    <div class="snav-step"><div class="snav-dot done">✓</div><span class="snav-name">Profile</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot done">✓</div><span class="snav-name">Context</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot active">3</div><span class="snav-name active">Assessment</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot">4</div><span class="snav-name">Roadmap</span></div>
+  </div>
+  <div class="form-card">
+    <div class="form-head">AI governance resilience assessment</div>
+    <div class="form-sub">Rate your organization's current maturity across six governance domains. Honest responses produce a more useful roadmap.</div>
+    <div id="domains-container"></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:0.5px solid var(--pearl-3)">
+      <div class="field">
+        <label>Active compliance obligations (select all that apply)</label>
+        <div class="tag-g">
+          <div class="topt" onclick="tog(this)">GDPR</div>
+          <div class="topt" onclick="tog(this)">CCPA / CPRA</div>
+          <div class="topt" onclick="tog(this)">HIPAA</div>
+          <div class="topt" onclick="tog(this)">SOC 2</div>
+          <div class="topt" onclick="tog(this)">ISO 27001</div>
+          <div class="topt" onclick="tog(this)">EU AI Act</div>
+          <div class="topt" onclick="tog(this)">NIST CSF</div>
+          <div class="topt" onclick="tog(this)">FedRAMP / FISMA</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Known AI security risks or incidents (optional)</label>
+        <textarea placeholder="Describe any vulnerabilities, incidents, or concerns you'd like addressed in your roadmap..."></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="go('s3')">Back</button>
+      <button class="btn-cta" onclick="go('s5')">Generate my roadmap →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div id="s5" class="screen">
+  <div class="step-nav">
+    <div class="snav-step"><div class="snav-dot done">✓</div><span class="snav-name">Profile</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot done">✓</div><span class="snav-name">Context</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot done">✓</div><span class="snav-name">Assessment</span></div>
+    <div class="snav-line"></div>
+    <div class="snav-step"><div class="snav-dot active">4</div><span class="snav-name active">Roadmap</span></div>
+  </div>
+  <div class="roadmap-hdr">
+    <h2>Your AI governance roadmap</h2>
+    <p>Financial services · Deploying · Moderate governance maturity</p>
+    <div class="score-pill">
+      <div class="score-n">62</div>
+      <div class="score-lbl">Governance<br>Resilience Score<br><span style="font-size:9px;opacity:0.6">out of 100</span></div>
+    </div>
+  </div>
+  <div class="roadmap-body">
+    <p style="font-size:12px;color:var(--ink-2);line-height:1.7;margin-bottom:18px">Your organization shows a moderate governance foundation with key gaps in AI risk monitoring and human oversight mechanisms. The phased roadmap below addresses your highest-priority needs first.</p>
+    <div class="phase">
+      <div class="phase-pip pip-1">1</div>
+      <div>
+        <div class="phase-head">Immediate — establish foundations (0–30 days)</div>
+        <div class="phase-body">Conduct an AI asset inventory. Classify all systems by risk tier and assign a human accountable owner to each. Formalize an AI Acceptable Use Policy and incident reporting procedure.</div>
+        <div class="ptags"><span class="ptag">AI RMF: GOVERN</span><span class="ptag">CSF: IDENTIFY</span><span class="ptag">High priority</span></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-pip pip-2">2</div>
+      <div>
+        <div class="phase-head">Short-term — risk &amp; oversight (30–90 days)</div>
+        <div class="phase-body">Implement human-in-the-loop checkpoints for high-risk decisions. Deploy logging and audit trails. Map AI systems to applicable regulation risk tiers. Run tabletop exercises using MITRE ATLAS threat scenarios.</div>
+        <div class="ptags"><span class="ptag">AI RMF: MAP + MEASURE</span><span class="ptag">MITRE ATLAS</span><span class="ptag">EU AI Act</span></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-pip pip-3">3</div>
+      <div>
+        <div class="phase-head">Medium-term — policy &amp; controls (90–180 days)</div>
+        <div class="phase-body">Develop a full AI Governance Policy suite: ethics principles, bias and fairness standards, data provenance requirements. Apply Privacy by Design and Security by Design across the AI pipeline. Establish a cross-functional AI Risk Committee.</div>
+        <div class="ptags"><span class="ptag">TRISM</span><span class="ptag">Privacy by Design</span><span class="ptag">AI Ethics</span></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-pip" style="background:#EAF3DE;color:#3B6D11">4</div>
+      <div>
+        <div class="phase-head">Long-term — continuous resilience (180+ days)</div>
+        <div class="phase-body">Build a mature governance program with continuous monitoring, model drift detection, and post-quantum readiness. Pursue ISO 42001 alignment and integrate AI governance into your enterprise GRC platform.</div>
+        <div class="ptags"><span class="ptag">ISO 42001</span><span class="ptag">Post-Quantum</span><span class="ptag">GRC Integration</span></div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:0.5px solid var(--pearl-3)">
+      <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:8px">Applicable frameworks for your context</div>
+      <div class="fw-grid">
+        <div class="fwb">NIST AI RMF</div><div class="fwb">CSF 2.0</div><div class="fwb">EU AI Act</div>
+        <div class="fwb">MITRE ATLAS</div><div class="fwb">TRISM</div><div class="fwb">ISO 42001</div>
+      </div>
+    </div>
+    <div class="cta-band">
+      <p>Ready to put this roadmap into action? Schedule a complimentary 45-minute consultation with a Supermassive Security Architect to walk through your plan and define next steps.</p>
+      <button class="btn-cta" onclick="go('s6')">Schedule consultation →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div id="s6" class="screen">
+  <div class="confirm-wrap">
+    <div class="confirm-mark">
+      <svg viewBox="0 0 22 22" fill="none"><path d="M5 11l5 5 7-8" stroke="#9A7B3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3>You're confirmed</h3>
+    <p>Your roadmap and consultation details have been sent to your work email. A Supermassive Security Architect will be in touch within one business day to confirm your appointment.</p>
+    <div class="confirm-detail">
+      <p><strong>What happens next:</strong> You'll receive your full governance roadmap PDF, a pre-consultation resource guide covering all applicable frameworks, and a calendar invite for your session. Your client profile has been created in our secure portal.</p>
+    </div>
+    <p style="font-size:12px;color:var(--ink-3);margin-bottom:16px">Questions in the meantime? Reach us at <span style="color:var(--gold)">contact@supermassive.ai</span></p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-back" onclick="go('s5')">← View roadmap</button>
+      <button class="btn-next">Access client portal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const domains=[
+  {id:'policy',label:'Policy & governance',desc:'AI policies, ethical principles, accountability structures in place'},
+  {id:'risk',label:'Risk management',desc:'Risk identification, classification, and treatment processes'},
+  {id:'oversight',label:'Human oversight',desc:'Human-in-the-loop controls, escalation paths, review mechanisms'},
+  {id:'security',label:'Security & privacy',desc:'AI-specific controls, data protection, adversarial defense'},
+  {id:'compliance',label:'Regulatory compliance',desc:'Awareness and adherence to applicable AI regulations'},
+  {id:'awareness',label:'Staff awareness & culture',desc:'AI literacy, training programs, responsible AI culture'}
+];
+const levels=['None','Ad hoc','Developing','Established','Optimized'];
+const dc=document.getElementById('domains-container');
+domains.forEach((d,i)=>{
+  const div=document.createElement('div');
+  div.className='domain-row';
+  div.innerHTML=`<div class="domain-label">${d.label}</div><div class="domain-desc">${d.desc}</div><div class="maturity-scale" id="ms-${d.id}">${levels.map((l,j)=>`<div class="m-btn" onclick="selM(this,'ms-${d.id}')">${l}</div>`).join('')}</div>`;
+  dc.appendChild(div);
+});
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function sel(el,gid){document.querySelectorAll('#'+gid+' .ropt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');el.querySelector('input').checked=true}
+function tog(el){el.classList.toggle('sel')}
+function selM(el,gid){document.querySelectorAll('#'+gid+' .m-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel')}
+</script>
